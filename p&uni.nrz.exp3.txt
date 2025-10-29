@@ -1,0 +1,63 @@
+clc
+clear all
+
+%%Unipolar NRZ plot
+n = input("Enter the input bit vector (e.g., [1 0 1 1 0]): ");
+L = length(n);
+
+for li = 1:L
+    if n(li) == 1
+        nn_uni(li) = 3; % Changed nn to nn_uni
+    else
+        nn_uni(li) = 0;
+    end
+end
+
+% Reset i for the loop
+i = 1;
+t = 0:0.01:L; % Use L instead of length(n)
+
+% Pre-allocate y_uni
+y_uni = zeros(1, length(t));
+
+for j = 1:length(t)
+    % Set the level for the current time step
+    y_uni(j) = nn_uni(i);
+
+    % Check if we have crossed into the next bit interval (time t >= bit index i)
+    if t(j) >= i && i < L
+        i = i + 1; % Move to the next bit index
+    end
+end
+
+figure(1), plot(t,y_uni,'-r') % Use y_uni
+axis([0 L -10 10]) % Use L
+
+%%polar NRZ plot
+for li = 1:L
+    if n(li) == 1
+        nn_polar(li) = 3; % Changed nn to nn_polar
+    else
+        nn_polar(li) = -3;
+    end
+end
+
+% Reset i and t for the second plot
+i = 1;
+t = 0:0.01:L; % Re-set t
+
+% Pre-allocate y_polar
+y_polar = zeros(1, length(t));
+
+for j = 1:length(t)
+    % Set the level for the current time step
+    y_polar(j) = nn_polar(i);
+
+    % Check if we have crossed into the next bit interval
+    if t(j) >= i && i < L
+        i = i + 1; % Move to the next bit index
+    end
+end
+
+figure(2), plot(t,y_polar,'-r') % Use y_polar
+axis([0 L -10 10]) % Use L

@@ -1,0 +1,41 @@
+pkg load communications
+clc
+clear all
+
+% The value entered for 'k' MUST equal the number of rows in 'p'
+k = input ('enter the length of msg used: ');
+n = input ('enter length of code word used: ');
+p = input ('enter the parity matrix: ');
+% p should be k x (n-k)
+
+% Construct the Generator Matrix G = [I_k | P]
+G = [eye(k) p];
+
+disp('Generator Matrix G is:');
+disp(G);
+
+m = input ('Enter message word (1xk vector): ');
+% Encode: c = m * G (mod 2)
+c = encode(m, n, k, 'linear', G);
+
+disp('Encoded codeword c is:');
+disp(c);
+
+% Decode
+D = decode(c, n, k, 'linear', G);
+
+disp('Decoded message D is:');
+disp(D);
+
+% Construct the Parity Check Matrix H = [P^T | I_(n-k)]
+H = [p' eye(n-k)];
+
+disp('Parity Check Matrix H is:');
+disp(H);
+
+R = input ('enter the recieved code word (1xn vector): ');
+% Calculate Syndrome S = R * H^T (mod 2)
+S = rem(R * H', 2);
+
+disp('Syndrome S is:');
+disp(S);
